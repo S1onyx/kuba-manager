@@ -458,7 +458,10 @@
     "listDescription": "Update team names or remove teams that are no longer needed.",
     "loading": "Loading teams...",
     "empty": "No teams created yet.",
-    "confirmDelete": "Really delete this team?"
+    "confirmDelete": "Really delete this team?",
+    "noPlayers": "No players assigned yet.",
+    "rosterToggle_one": "{{count}} player",
+    "rosterToggle_other": "{{count}} players"
   },
   "tournaments": {
     "createTitle": "Create Tournament",

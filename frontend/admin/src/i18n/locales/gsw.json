@@ -458,7 +458,10 @@
     "listDescription": "Aktualisier Teamname oder entfärn Teams, wo nümme brucht werde.",
     "loading": "Teams werde glade...",
     "empty": "Nonig kei Teams aagleit.",
-    "confirmDelete": "Team würkli lösche?"
+    "confirmDelete": "Team würkli lösche?",
+    "noPlayers": "No kei Spieler zuegordnet.",
+    "rosterToggle_one": "{{count}} Spieler",
+    "rosterToggle_other": "{{count}} Spieler"
   },
   "tournaments": {
     "createTitle": "Turnier erstelle",

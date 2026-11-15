@@ -454,7 +454,10 @@
     "listDescription": "チーム名を更新したり、不要になったチームを削除したりします。",
     "loading": "チームを読み込み中...",
     "empty": "作成されたチームはまだありません。",
-    "confirmDelete": "チームを本当に削除しますか？"
+    "confirmDelete": "チームを本当に削除しますか？",
+    "noPlayers": "まだ選手が登録されていません。",
+    "rosterToggle_one": "{{count}}人",
+    "rosterToggle_other": "{{count}}人"
   },
   "tournaments": {
     "createTitle": "大会を作成",

@@ -458,7 +458,10 @@
     "listDescription": "Mettez à jour les noms d'équipe ou supprimez les équipes qui ne sont plus nécessaires.",
     "loading": "Chargement des équipes...",
     "empty": "Aucune équipe créée pour le moment.",
-    "confirmDelete": "Vraiment supprimer cette équipe ?"
+    "confirmDelete": "Vraiment supprimer cette équipe ?",
+    "noPlayers": "Aucun joueur attribué pour l'instant.",
+    "rosterToggle_one": "{{count}} joueur",
+    "rosterToggle_other": "{{count}} joueurs"
   },
   "tournaments": {
     "createTitle": "Créer un tournoi",

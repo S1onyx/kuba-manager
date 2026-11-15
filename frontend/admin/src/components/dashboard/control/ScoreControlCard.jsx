@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { POINT_OPTIONS } from '../../../constants/dashboard.js';
 import PanelCard from '../../common/PanelCard.jsx';
+import TeamRosterList from '../../common/TeamRosterList.jsx';
 import { useDashboard } from '../../../context/DashboardContext.jsx';
 
 export default function ScoreControlCard() {
@@ -17,6 +19,7 @@ export default function ScoreControlCard() {
     },
     scoreboardState: { setSelectedScorer }
   } = useDashboard();
+  const [expandedTeam, setExpandedTeam] = useState(null);
 
   return (
     <PanelCard
@@ -47,9 +50,19 @@ export default function ScoreControlCard() {
                 <span style={{ fontSize: '0.78rem', letterSpacing: '0.12em', opacity: 0.65 }}>
                   {teamKey === 'a' ? t('common.teamA') : t('common.teamB')}
                 </span>
-                <strong style={{ fontSize: '1.1rem' }}>
-                  {teamName}: {score}
-                </strong>
+                <button
+                  type="button"
+                  onClick={() => setExpandedTeam((current) => (current === teamKey ? null : teamKey))}
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'center' }}
+                >
+                  <strong style={{ fontSize: '1.1rem' }}>
+                    {teamName}: {score}
+                  </strong>
+                  <span style={{ marginLeft: '0.4rem', opacity: 0.6, fontSize: '0.85rem' }}>
+                    {expandedTeam === teamKey ? '▲' : '▼'}
+                  </span>
+                </button>
+                {expandedTeam === teamKey ? <TeamRosterList players={scoreboard.players?.[teamKey] ?? []} /> : null}
               </header>
 
               <label style={{ display: 'grid', gap: '0.3rem' }}>

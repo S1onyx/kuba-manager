@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import PanelCard from '../common/PanelCard.jsx';
 import TournamentScopeSelect from '../common/TournamentScopeSelect.jsx';
+import TeamRosterList from '../common/TeamRosterList.jsx';
 import { useDashboard } from '../../context/DashboardContext.jsx';
 
 export default function TeamsTab() {
@@ -19,8 +21,10 @@ export default function TeamsTab() {
       cancelTeamEdit,
       handleTeamSave,
       handleTeamDelete
-    }
+    },
+    players: { playersByTeam }
   } = useDashboard();
+  const [expandedTeamId, setExpandedTeamId] = useState(null);
 
   return (
     <div className="tab-container">
@@ -58,43 +62,60 @@ export default function TeamsTab() {
             {teams.map((team) => {
               const edit = teamEdits[team.id];
               const isEditing = Boolean(edit);
+              const expanded = expandedTeamId === team.id;
               return (
-                <article key={team.id} className="card-item--flat">
-                  {isEditing ? (
-                    <input
-                      value={edit.name}
-                      onChange={(event) => handleTeamEditChange(team.id, event.target.value)}
-                      style={{ flex: '1 1 auto' }}
-                    />
-                  ) : (
-                    <strong>{team.name}</strong>
-                  )}
-                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div key={team.id} style={{ display: 'grid', gap: '0.5rem' }}>
+                  <article className="card-item--flat">
                     {isEditing ? (
-                      <>
-                        <button type="button" onClick={() => handleTeamSave(team.id)}>
-                          {t('common.save')}
-                        </button>
-                        <button type="button" onClick={() => cancelTeamEdit(team.id)}>
-                          {t('common.cancel')}
-                        </button>
-                      </>
+                      <input
+                        value={edit.name}
+                        onChange={(event) => handleTeamEditChange(team.id, event.target.value)}
+                        style={{ flex: '1 1 auto' }}
+                      />
                     ) : (
-                      <>
-                        <button type="button" onClick={() => startTeamEdit(team)}>
-                          {t('common.edit')}
-                        </button>
-                        <button
-                          type="button"
-                          className="btn-danger"
-                          onClick={() => handleTeamDelete(team.id)}
-                        >
-                          {t('common.delete')}
-                        </button>
-                      </>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedTeamId(expanded ? null : team.id)}
+                        style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}
+                      >
+                        <strong>{team.name}</strong>
+                        <span style={{ marginLeft: '0.5rem', opacity: 0.6, fontSize: '0.85rem' }}>
+                          {expanded ? '▲' : '▼'} {t('teams.rosterToggle', { count: (playersByTeam.get(String(team.id)) ?? []).length })}
+                        </span>
+                      </button>
                     )}
-                  </div>
-                </article>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      {isEditing ? (
+                        <>
+                          <button type="button" onClick={() => handleTeamSave(team.id)}>
+                            {t('common.save')}
+                          </button>
+                          <button type="button" onClick={() => cancelTeamEdit(team.id)}>
+                            {t('common.cancel')}
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button type="button" onClick={() => startTeamEdit(team)}>
+                            {t('common.edit')}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-danger"
+                            onClick={() => handleTeamDelete(team.id)}
+                          >
+                            {t('common.delete')}
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </article>
+                  {expanded ? (
+                    <div className="card-item" style={{ padding: '0.75rem 1rem' }}>
+                      <TeamRosterList players={playersByTeam.get(String(team.id)) ?? []} />
+                    </div>
+                  ) : null}
+                </div>
               );
             })}
           </div>

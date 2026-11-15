@@ -466,7 +466,10 @@
     "listDescription": "Aktualizujte názvy týmů nebo odeberte týmy, které již nejsou potřeba.",
     "loading": "Načítám týmy...",
     "empty": "Zatím nejsou vytvořeny žádné týmy.",
-    "confirmDelete": "Opravdu smazat tento tým?"
+    "confirmDelete": "Opravdu smazat tento tým?",
+    "noPlayers": "Zatím žádní přiřazení hráči.",
+    "rosterToggle_one": "{{count}} hráč",
+    "rosterToggle_other": "{{count}} hráčů"
   },
   "tournaments": {
     "createTitle": "Vytvořit turnaj",

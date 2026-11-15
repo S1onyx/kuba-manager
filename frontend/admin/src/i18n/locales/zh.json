@@ -454,7 +454,10 @@
     "listDescription": "更新团队名称或移除不再需要的团队。",
     "loading": "正在加载团队...",
     "empty": "尚未创建任何团队。",
-    "confirmDelete": "确定要删除该团队吗？"
+    "confirmDelete": "确定要删除该团队吗？",
+    "noPlayers": "还没有分配选手。",
+    "rosterToggle_one": "{{count}} 名选手",
+    "rosterToggle_other": "{{count}} 名选手"
   },
   "tournaments": {
     "createTitle": "创建锦标赛",

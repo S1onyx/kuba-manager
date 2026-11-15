@@ -458,7 +458,10 @@
     "listDescription": "Frissítse a csapatneveket, vagy távolítsa el a már nem szükséges csapatokat.",
     "loading": "Csapatok betöltése...",
     "empty": "Még nincsenek létrehozott csapatok.",
-    "confirmDelete": "Biztosan törli a csapatot?"
+    "confirmDelete": "Biztosan törli a csapatot?",
+    "noPlayers": "Még nincs hozzárendelt játékos.",
+    "rosterToggle_one": "{{count}} játékos",
+    "rosterToggle_other": "{{count}} játékos"
   },
   "tournaments": {
     "createTitle": "Torna létrehozása",

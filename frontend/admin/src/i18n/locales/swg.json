@@ -458,7 +458,10 @@
     "listDescription": "Aktualisier Teamnama oder entfern Teams, wo nimma braucht wern.",
     "loading": "Teams wern gladä...",
     "empty": "Noch koi Teams angleit.",
-    "confirmDelete": "Team wirklich löscha?"
+    "confirmDelete": "Team wirklich löscha?",
+    "noPlayers": "No koin Spieler zuaordnat.",
+    "rosterToggle_one": "{{count}} Spieler",
+    "rosterToggle_other": "{{count}} Spieler"
   },
   "tournaments": {
     "createTitle": "Turnier erstella",
