@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PENALTY_PRESETS } from '../../../constants/dashboard.js';
 import PanelCard from '../../common/PanelCard.jsx';
@@ -15,6 +16,7 @@ export default function PenaltyManagerCard() {
       handlePenaltyRemove
     }
   } = useDashboard();
+  const [formOpen, setFormOpen] = useState({ a: false, b: false });
 
   return (
     <PanelCard
@@ -35,16 +37,25 @@ export default function PenaltyManagerCard() {
                 flex: '1 1 260px',
                 minWidth: 'min(260px, 100%)',
                 display: 'grid',
-                gap: '0.9rem',
-                padding: '1.1rem',
+                gap: '0.65rem',
+                padding: '0.85rem',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid rgba(255,255,255,0.08)',
                 background: 'rgba(8, 20, 35, 0.55)'
               }}
             >
-              <header>
+              <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                 <h4 style={{ margin: 0, fontSize: '1rem' }}>{teamName}</h4>
+                <button
+                  type="button"
+                  className="btn-subtle"
+                  onClick={() => setFormOpen((prev) => ({ ...prev, [teamKey]: !prev[teamKey] }))}
+                >
+                  {formOpen[teamKey] ? '▲ ' : '+ '}
+                  {t('control.penalties.addToggle')}
+                </button>
               </header>
+              {formOpen[teamKey] ? (
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
@@ -126,6 +137,7 @@ export default function PenaltyManagerCard() {
                 </div>
                 <button type="submit">{t('control.penalties.add')}</button>
               </form>
+              ) : null}
 
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '0.6rem' }}>
                 {penalties.length === 0 ? (

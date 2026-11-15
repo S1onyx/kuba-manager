@@ -186,7 +186,11 @@
       "scorerLabel": "Wer hat getroffen?",
       "wholeTeam": "Team gesamt",
       "set": "Setzen",
-      "reset": "Punktestand zurücksetzen"
+      "reset": "Punktestand zurücksetzen",
+      "logToggle": "Verlauf ({{count}})",
+      "logEmpty": "Noch keine Körbe erfasst.",
+      "logRemove": "Entfernen",
+      "confirmRemoveLog": "Diesen Korb wirklich entfernen? Spielstand und Statistik werden angepasst."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Spiel beendet – Ergebnis noch NICHT gespeichert",
@@ -249,7 +253,8 @@
       "finishGame": "Spiel beenden",
       "saveGame": "Spiel speichern",
       "newGame": "Zurücksetzen (ohne Speichern)",
-      "overtimeBreakRunning": "Pause vor der Verlängerung läuft · Rest: {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Pause vor der Verlängerung läuft · Rest: {{remaining}} ({{mode}})",
+      "advancedToggle": "Erweiterte Zeiteinstellungen"
     },
     "penalties": {
       "title": "Zeitstrafen",
@@ -265,7 +270,8 @@
       "expired": "abgelaufen",
       "remaining": "{{time}} verbleibend",
       "remove": "Entfernen",
-      "freeThrows": "Freiwürfe für Gegner"
+      "freeThrows": "Freiwürfe für Gegner",
+      "addToggle": "Strafe hinzufügen"
     },
     "freeThrows": {
       "title": "Freiwürfe",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "Timer-Einstellungen konnten nicht gespeichert werden.",
     "audioLoadFailed": "Audiodaten konnten nicht geladen werden.",
     "penaltyFreeThrowsSkipped": "Zeitstrafe für Team {{team}} hinzugefügt – Freiwürfe nicht angelegt, weil noch eine Serie offen ist.",
-    "displaySet": "Display {{display}} zeigt jetzt: {{view}}."
+    "displaySet": "Display {{display}} zeigt jetzt: {{view}}.",
+    "scoreLogRemoved": "Korb entfernt, Spielstand angepasst.",
+    "scoreLogRemoveFailed": "Korb konnte nicht entfernt werden."
   },
   "error": {
     "generic": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",

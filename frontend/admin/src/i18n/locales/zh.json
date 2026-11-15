@@ -184,7 +184,11 @@
       "scorerLabel": "谁得分了？",
       "wholeTeam": "全队",
       "set": "设置",
-      "reset": "重置比分"
+      "reset": "重置比分",
+      "logToggle": "记录 ({{count}})",
+      "logEmpty": "还没有记录任何进球。",
+      "logRemove": "删除",
+      "confirmRemoveLog": "确定删除这个进球吗？比分和统计数据将会调整。"
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ 比赛结束——结果尚未保存",
@@ -247,7 +251,8 @@
       "finishGame": "结束比赛",
       "saveGame": "保存比赛",
       "newGame": "重置（不保存）",
-      "overtimeBreakRunning": "加时赛前休息进行中 · 剩余：{{remaining}}（{{mode}}）"
+      "overtimeBreakRunning": "加时赛前休息进行中 · 剩余：{{remaining}}（{{mode}}）",
+      "advancedToggle": "高级时间设置"
     },
     "penalties": {
       "title": "限时处罚",
@@ -263,7 +268,8 @@
       "expired": "已结束",
       "remaining": "剩余 {{time}}",
       "remove": "移除",
-      "freeThrows": "为对方判罚球"
+      "freeThrows": "为对方判罚球",
+      "addToggle": "添加罚则"
     },
     "freeThrows": {
       "title": "罚球",
@@ -713,7 +719,9 @@
     "timerCuesSaveFailed": "无法保存计时器设置。",
     "audioLoadFailed": "无法加载音频数据。",
     "penaltyFreeThrowsSkipped": "已为团队 {{team}} 添加罚时——仍有未完成的罚球,未创建新罚球。",
-    "displaySet": "显示屏 {{display}} 现在显示：{{view}}。"
+    "displaySet": "显示屏 {{display}} 现在显示：{{view}}。",
+    "scoreLogRemoved": "已删除进球，比分已调整。",
+    "scoreLogRemoveFailed": "无法删除该进球。"
   },
   "error": {
     "generic": "发生错误。请重试。",

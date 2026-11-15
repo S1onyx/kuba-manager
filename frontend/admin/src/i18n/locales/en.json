@@ -186,7 +186,11 @@
       "scorerLabel": "Who scored?",
       "wholeTeam": "Whole team",
       "set": "Set",
-      "reset": "Reset score"
+      "reset": "Reset score",
+      "logToggle": "History ({{count}})",
+      "logEmpty": "No baskets recorded yet.",
+      "logRemove": "Remove",
+      "confirmRemoveLog": "Remove this basket? The score and stats will be adjusted."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Game over – result NOT saved yet",
@@ -249,7 +253,8 @@
       "finishGame": "Finish game",
       "saveGame": "Save game",
       "newGame": "Reset (without saving)",
-      "overtimeBreakRunning": "Break before overtime running · remaining: {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Break before overtime running · remaining: {{remaining}} ({{mode}})",
+      "advancedToggle": "Advanced time settings"
     },
     "penalties": {
       "title": "Time Penalties",
@@ -265,7 +270,8 @@
       "expired": "expired",
       "remaining": "{{time}} remaining",
       "remove": "Remove",
-      "freeThrows": "Free throws for opponent"
+      "freeThrows": "Free throws for opponent",
+      "addToggle": "Add penalty"
     },
     "freeThrows": {
       "title": "Free throws",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "The timer settings could not be saved.",
     "audioLoadFailed": "The audio data could not be loaded.",
     "penaltyFreeThrowsSkipped": "Time penalty added for team {{team}} – free throws not created because a series is still open.",
-    "displaySet": "Display {{display}} now shows: {{view}}."
+    "displaySet": "Display {{display}} now shows: {{view}}.",
+    "scoreLogRemoved": "Basket removed, score adjusted.",
+    "scoreLogRemoveFailed": "Basket could not be removed."
   },
   "error": {
     "generic": "An error occurred. Please try again.",

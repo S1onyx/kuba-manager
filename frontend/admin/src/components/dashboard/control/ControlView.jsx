@@ -39,7 +39,7 @@ export default function ControlView({ onChangeMatch }) {
   return (
     <div className="tab-container" style={{ gap: '0.9rem' }}>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <button type="button" onClick={onChangeMatch}>
+        <button type="button" className="btn-subtle" onClick={onChangeMatch}>
           {t('control.changeMatch')}
         </button>
       </div>
@@ -54,7 +54,7 @@ export default function ControlView({ onChangeMatch }) {
         <OvertimeCard />
         <ShootoutCard />
       </div>
-      <button type="button" onClick={() => setRenameOpen((open) => !open)} style={{ justifySelf: 'start' }}>
+      <button type="button" className="btn-subtle" onClick={() => setRenameOpen((open) => !open)} style={{ justifySelf: 'start' }}>
         {t('control.teamSelection.toggleRename')}
       </button>
       {renameOpen ? <TeamSelectionCard /> : null}

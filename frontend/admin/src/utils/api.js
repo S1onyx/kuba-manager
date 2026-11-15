@@ -185,6 +185,12 @@ export function removePenalty(id) {
   });
 }
 
+export function removeScoreEvent(id) {
+  return request(`/scoreboard/score/log/${id}`, {
+    method: 'DELETE'
+  });
+}
+
 export function setHalftime(seconds) {
   return request('/scoreboard/halftime', {
     method: 'POST',

@@ -5,7 +5,8 @@ import {
   notifySubscribers,
   normalizeGroupStageLabel,
   bumpScheduleVersion,
-  setTournamentCompleted
+  setTournamentCompleted,
+  removeScoreEvent
 } from './stateStore.js';
 import { setDisplayView } from './display.js';
 import { registerScoreboardSocket } from './socket.js';
@@ -88,5 +89,6 @@ export {
   normalizeGroupStageLabel,
   setDisplayView,
   bumpScheduleVersion,
-  setTournamentCompleted
+  setTournamentCompleted,
+  removeScoreEvent
 };

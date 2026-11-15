@@ -186,7 +186,11 @@
       "scorerLabel": "Wer hot getroffa?",
       "wholeTeam": "Team gesamt",
       "set": "Setza",
-      "reset": "Punktestand z'rücksetza"
+      "reset": "Punktestand z'rücksetza",
+      "logToggle": "Verlauf ({{count}})",
+      "logEmpty": "No koi Korb erfasst.",
+      "logRemove": "Entfernen",
+      "confirmRemoveLog": "Den Korb wirklich entfernen? Spielstand ond Statistik werret aagpasst."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Spiel aus – Ergebnis no NED gspeichert",
@@ -249,7 +253,8 @@
       "finishGame": "Spiel beenda",
       "saveGame": "Spiel speichera",
       "newGame": "Zrücksetza (ohne Speichra)",
-      "overtimeBreakRunning": "Bause vor dr Verlängerung lauft · Rest: {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Bause vor dr Verlängerung lauft · Rest: {{remaining}} ({{mode}})",
+      "advancedToggle": "Erwiterte Zitiastellonga"
     },
     "penalties": {
       "title": "Zeitstrafe",
@@ -265,7 +270,8 @@
       "expired": "abglaufe",
       "remaining": "{{time}} verbleibend",
       "remove": "Entferna",
-      "freeThrows": "Freiwürf fir da Gegner"
+      "freeThrows": "Freiwürf fir da Gegner",
+      "addToggle": "Strof dzuefuaga"
     },
     "freeThrows": {
       "title": "Freiwürf",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "Timer-Eistellunge hen net gsichert werda könna.",
     "audioLoadFailed": "Audiodatä hen net gladä werda könna.",
     "penaltyFreeThrowsSkipped": "Zeitstraf für Team {{team}} dazua gdo – Freiwürf ned aglegt, weil no a Serie offa isch.",
-    "displaySet": "Display {{display}} zeigt jetzt: {{view}}."
+    "displaySet": "Display {{display}} zeigt jetzt: {{view}}.",
+    "scoreLogRemoved": "Korb entfernt, Spielstand aagpasst.",
+    "scoreLogRemoveFailed": "Korb hot ned entfernt wearra könna."
   },
   "error": {
     "generic": "A Fehler isch passiert. Bittschön versuch's nomol.",

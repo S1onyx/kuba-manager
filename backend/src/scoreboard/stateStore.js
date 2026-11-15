@@ -482,10 +482,36 @@ export function registerScoreEvent(teamKey, deltaPoints, metadata = {}) {
     timestamp,
     type: metadata.type ?? (deltaPoints >= 0 ? 'score' : 'adjustment'),
     shotType: metadata.shotType ?? inferShotType(deltaPoints),
-    description: metadata.description ?? null
+    description: metadata.description ?? null,
+    affectStats: metadata.affectStats !== false
   };
 
   appendScoreEvent(event);
+}
+
+export function removeScoreEvent(id) {
+  const eventId = String(id);
+  const index = state.scoringLog.findIndex((event) => event.id === eventId);
+  if (index === -1) {
+    return snapshotState();
+  }
+
+  const [event] = state.scoringLog.splice(index, 1);
+  const teamKey = event.team === 'b' ? 'b' : 'a';
+  const current = teamKey === 'b' ? state.scoreB || 0 : state.scoreA || 0;
+  const next = Math.max(0, current - event.points);
+  if (teamKey === 'b') {
+    state.scoreB = next;
+  } else {
+    state.scoreA = next;
+  }
+
+  applyScoreToStats(teamKey, event.playerId, -event.points, new Date().toISOString(), {
+    affectStats: event.affectStats !== false
+  });
+
+  notifySubscribers();
+  return snapshotState();
 }
 
 export function registerPenaltyEvent(teamKey, penalty, metadata = {}) {

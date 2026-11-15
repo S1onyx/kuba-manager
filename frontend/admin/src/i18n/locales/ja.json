@@ -184,7 +184,11 @@
       "scorerLabel": "誰が得点しましたか？",
       "wholeTeam": "チーム全体",
       "set": "設定",
-      "reset": "スコアをリセット"
+      "reset": "スコアをリセット",
+      "logToggle": "履歴 ({{count}})",
+      "logEmpty": "まだシュートが記録されていません。",
+      "logRemove": "削除",
+      "confirmRemoveLog": "このシュートを削除しますか？スコアと統計が調整されます。"
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ 試合終了 – 結果はまだ保存されていません",
@@ -247,7 +251,8 @@
       "finishGame": "試合を終了",
       "saveGame": "試合を保存",
       "newGame": "リセット（保存しない）",
-      "overtimeBreakRunning": "延長戦前の休憩中 · 残り: {{remaining}}（{{mode}}）"
+      "overtimeBreakRunning": "延長戦前の休憩中 · 残り: {{remaining}}（{{mode}}）",
+      "advancedToggle": "詳細な時間設定"
     },
     "penalties": {
       "title": "タイムペナルティ",
@@ -263,7 +268,8 @@
       "expired": "終了",
       "remaining": "残り {{time}}",
       "remove": "削除",
-      "freeThrows": "相手チームにフリースロー"
+      "freeThrows": "相手チームにフリースロー",
+      "addToggle": "ペナルティを追加"
     },
     "freeThrows": {
       "title": "フリースロー",
@@ -713,7 +719,9 @@
     "timerCuesSaveFailed": "タイマー設定を保存できませんでした。",
     "audioLoadFailed": "音声データを読み込めませんでした。",
     "penaltyFreeThrowsSkipped": "チーム {{team}} にタイムペナルティを追加しました。未完了のフリースローがあるため、新しいフリースローは作成されませんでした。",
-    "displaySet": "ディスプレイ{{display}}の表示：{{view}}"
+    "displaySet": "ディスプレイ{{display}}の表示：{{view}}",
+    "scoreLogRemoved": "シュートを削除し、スコアを調整しました。",
+    "scoreLogRemoveFailed": "シュートを削除できませんでした。"
   },
   "error": {
     "generic": "エラーが発生しました。もう一度お試しください。",

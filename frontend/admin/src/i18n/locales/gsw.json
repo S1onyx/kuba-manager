@@ -186,7 +186,11 @@
       "scorerLabel": "Wär het troffe?",
       "wholeTeam": "Team gesamt",
       "set": "Setze",
-      "reset": "Pünktstand zruggsetze"
+      "reset": "Pünktstand zruggsetze",
+      "logToggle": "Verlauf ({{count}})",
+      "logEmpty": "No kei Körb erfasst.",
+      "logRemove": "Entferne",
+      "confirmRemoveLog": "Dä Korb wirklich entferne? Spielstand und Statistik werded aagpasst."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Spiil fertig – Resultat nonig gspicheret",
@@ -249,7 +253,8 @@
       "finishGame": "Spil beände",
       "saveGame": "Spil speichere",
       "newGame": "Zruggsetze (ohni Spichere)",
-      "overtimeBreakRunning": "Pausä vor de Verlängerig lauft · Rescht: {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Pausä vor de Verlängerig lauft · Rescht: {{remaining}} ({{mode}})",
+      "advancedToggle": "Erwiterti Zitiistellige"
     },
     "penalties": {
       "title": "Zytstrafe",
@@ -265,7 +270,8 @@
       "expired": "abgloffe",
       "remaining": "{{time}} verblibend",
       "remove": "Entfärne",
-      "freeThrows": "Freiwürf für de Gägner"
+      "freeThrows": "Freiwürf für de Gägner",
+      "addToggle": "Straaf dzuefüege"
     },
     "freeThrows": {
       "title": "Freiwürf",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "Timer-Istellige hend nid chöne gspeicheret werde.",
     "audioLoadFailed": "Audiodate hend nid chöne glade werde.",
     "penaltyFreeThrowsSkipped": "Zytstraaf für Team {{team}} dezue taa – Freiwürf nöd aagleit, will no e Serie offe isch.",
-    "displaySet": "Display {{display}} zeigt jetzt: {{view}}."
+    "displaySet": "Display {{display}} zeigt jetzt: {{view}}.",
+    "scoreLogRemoved": "Korb entfernt, Spielstand aagpasst.",
+    "scoreLogRemoveFailed": "Korb het nid entfernt werde chönne."
   },
   "error": {
     "generic": "Es isch en Fähler passiert. Bitte versuech's nomol.",

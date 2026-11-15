@@ -449,6 +449,19 @@ a {
   filter: brightness(1.1);
 }
 
+.btn-subtle {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-subtle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
 .card-item {
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.08);

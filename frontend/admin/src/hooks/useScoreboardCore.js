@@ -7,6 +7,7 @@ import {
   mutateScore,
   pauseScoreboardTimer,
   removePenalty,
+  removeScoreEvent,
   resetScoreboard,
   saveCurrentGame,
   setDisplayView,
@@ -383,6 +384,24 @@ export default function useScoreboardCore({ updateMessage }) {
     [updateMessage, t]
   );
 
+  const handleRemoveScoreEvent = useCallback(
+    async (id) => {
+      if (!window.confirm(t('control.score.confirmRemoveLog'))) {
+        return false;
+      }
+      try {
+        await removeScoreEvent(id);
+        updateMessage('info', t('feedback.scoreLogRemoved'));
+        return true;
+      } catch (err) {
+        console.error(err);
+        updateMessage('error', formatApiError(err, t, 'feedback.scoreLogRemoveFailed'));
+        return false;
+      }
+    },
+    [updateMessage, t]
+  );
+
   const handleHalftimeSubmit = useCallback(
     async (value) => {
       const seconds = parseTimerInput(value);
@@ -739,6 +758,7 @@ export default function useScoreboardCore({ updateMessage }) {
     handlePenaltyFormChange,
     handlePenaltySubmit,
     handlePenaltyRemove,
+    handleRemoveScoreEvent,
     handleHalftimeSubmit,
     handleHalftimePauseSubmit,
     handleExtraTimeSubmit,

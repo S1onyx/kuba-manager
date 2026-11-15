@@ -186,7 +186,11 @@
       "scorerLabel": "Ki szerzett pontot?",
       "wholeTeam": "Egész csapat",
       "set": "Beállítás",
-      "reset": "Pontállás visszaállítása"
+      "reset": "Pontállás visszaállítása",
+      "logToggle": "Előzmények ({{count}})",
+      "logEmpty": "Még nincs rögzített kosár.",
+      "logRemove": "Eltávolítás",
+      "confirmRemoveLog": "Biztosan eltávolítod ezt a kosarat? Az eredmény és a statisztika frissül."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Vége a mérkőzésnek – az eredmény még NINCS mentve",
@@ -249,7 +253,8 @@
       "finishGame": "Mérkőzés befejezése",
       "saveGame": "Mérkőzés mentése",
       "newGame": "Visszaállítás (mentés nélkül)",
-      "overtimeBreakRunning": "Szünet a hosszabbítás előtt folyamatban · hátralévő: {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Szünet a hosszabbítás előtt folyamatban · hátralévő: {{remaining}} ({{mode}})",
+      "advancedToggle": "Speciális időbeállítások"
     },
     "penalties": {
       "title": "Időbüntetések",
@@ -265,7 +270,8 @@
       "expired": "lejárt",
       "remaining": "{{time}} hátra",
       "remove": "Eltávolítás",
-      "freeThrows": "Büntetődobások az ellenfélnek"
+      "freeThrows": "Büntetődobások az ellenfélnek",
+      "addToggle": "Büntetés hozzáadása"
     },
     "freeThrows": {
       "title": "Büntetődobások",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "Az időzítő-beállítások mentése nem sikerült.",
     "audioLoadFailed": "A hangadatok betöltése nem sikerült.",
     "penaltyFreeThrowsSkipped": "Kiállítás hozzáadva a(z) {{team}} csapathoz – büntetődobások nem jöttek létre, mert még nyitott egy sorozat.",
-    "displaySet": "A(z) {{display}}. kijelző most ezt mutatja: {{view}}."
+    "displaySet": "A(z) {{display}}. kijelző most ezt mutatja: {{view}}.",
+    "scoreLogRemoved": "Kosár eltávolítva, az eredmény frissült.",
+    "scoreLogRemoveFailed": "A kosarat nem sikerült eltávolítani."
   },
   "error": {
     "generic": "Hiba történt. Kérjük, próbálja újra.",

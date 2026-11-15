@@ -98,6 +98,7 @@ export default function Dashboard() {
         handleManualScoreChange: scoreboardCtrl.handleManualScoreChange,
         handleManualScoreSubmit: scoreboardCtrl.handleManualScoreSubmit,
         handleResetScores: scoreboardCtrl.handleResetScores,
+        handleRemoveScoreEvent: scoreboardCtrl.handleRemoveScoreEvent,
         handlePenaltyFormChange: scoreboardCtrl.handlePenaltyFormChange,
         handlePenaltySubmit: scoreboardCtrl.handlePenaltySubmit,
         handlePenaltyRemove: scoreboardCtrl.handlePenaltyRemove,

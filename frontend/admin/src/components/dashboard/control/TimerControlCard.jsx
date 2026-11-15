@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import PanelCard from '../../common/PanelCard.jsx';
 import { useDashboard } from '../../../context/DashboardContext.jsx';
@@ -5,6 +6,7 @@ import { formatTime } from '../../../utils/formatters.js';
 
 export default function TimerControlCard() {
   const { t } = useTranslation();
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const {
     scoreboard: {
       scoreboard,
@@ -117,6 +119,16 @@ export default function TimerControlCard() {
           </button>
         </form>
 
+        <button
+          type="button"
+          className="btn-subtle"
+          onClick={() => setAdvancedOpen((open) => !open)}
+          style={{ justifySelf: 'start' }}
+        >
+          {advancedOpen ? '▲ ' : '▼ '}
+          {t('control.timer.advancedToggle')}
+        </button>
+        {advancedOpen ? (
         <div style={{ display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))' }}>
           <form
             onSubmit={(event) => {
@@ -201,6 +213,7 @@ export default function TimerControlCard() {
             </div>
           </form>
         </div>
+        ) : null}
       </div>
     </PanelCard>
   );

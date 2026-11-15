@@ -15,11 +15,14 @@ export default function ScoreControlCard() {
       handleScore,
       handleManualScoreChange,
       handleManualScoreSubmit,
-      handleResetScores
+      handleResetScores,
+      handleRemoveScoreEvent
     },
     scoreboardState: { setSelectedScorer }
   } = useDashboard();
   const [expandedTeam, setExpandedTeam] = useState(null);
+  const [logOpen, setLogOpen] = useState(false);
+  const scoringLog = scoreboard.scoringLog ?? [];
 
   return (
     <PanelCard
@@ -132,6 +135,52 @@ export default function ScoreControlCard() {
         <button type="button" onClick={handleResetScores}>
           {t('control.score.reset')}
         </button>
+      </div>
+
+      <div style={{ display: 'grid', gap: '0.5rem' }}>
+        <button type="button" className="btn-subtle" onClick={() => setLogOpen((open) => !open)} style={{ justifySelf: 'center' }}>
+          {logOpen ? '▲ ' : '▼ '}
+          {t('control.score.logToggle', { count: scoringLog.length })}
+        </button>
+        {logOpen ? (
+          scoringLog.length === 0 ? (
+            <p style={{ margin: 0, textAlign: 'center', opacity: 0.7, fontSize: '0.85rem' }}>
+              {t('control.score.logEmpty')}
+            </p>
+          ) : (
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '0.35rem', fontSize: '0.85rem' }}>
+              {[...scoringLog].reverse().map((event) => (
+                <li
+                  key={event.id}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
+                    padding: '0.35rem 0.6rem',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'rgba(12, 28, 48, 0.6)',
+                    border: '1px solid rgba(255,255,255,0.08)'
+                  }}
+                >
+                  <span style={{ opacity: 0.9 }}>
+                    {event.teamName} {event.points > 0 ? `+${event.points}` : event.points}
+                    {event.playerName ? ` · ${event.playerName}` : ''}
+                    {' · '}
+                    {new Date(event.timestamp).toLocaleTimeString()}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn-subtle"
+                    onClick={() => handleRemoveScoreEvent(event.id)}
+                  >
+                    {t('control.score.logRemove')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : null}
       </div>
     </PanelCard>
   );

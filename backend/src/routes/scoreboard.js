@@ -38,7 +38,8 @@ import {
   normalizeGroupStageLabel,
   setDisplayView,
   bumpScheduleVersion,
-  setTournamentCompleted
+  setTournamentCompleted,
+  removeScoreEvent
 } from '../scoreboard/index.js';
 import { evaluateShootout } from '../scoreboard/shootoutRules.js';
 import {
@@ -197,6 +198,11 @@ router.post('/score/set', (req, res) => {
   }
 
   const nextState = setScoreAbsolute(team, Number(score));
+  res.json(nextState);
+});
+
+router.delete('/score/log/:id', (req, res) => {
+  const nextState = removeScoreEvent(req.params.id);
   res.json(nextState);
 });
 

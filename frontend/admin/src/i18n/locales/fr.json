@@ -186,7 +186,11 @@
       "scorerLabel": "Qui a marqué ?",
       "wholeTeam": "Équipe entière",
       "set": "Définir",
-      "reset": "Réinitialiser le score"
+      "reset": "Réinitialiser le score",
+      "logToggle": "Historique ({{count}})",
+      "logEmpty": "Aucun panier enregistré pour l'instant.",
+      "logRemove": "Supprimer",
+      "confirmRemoveLog": "Supprimer ce panier ? Le score et les statistiques seront ajustés."
     },
     "saveBanner": {
       "needsSaveTitle": "⚠ Match terminé – résultat PAS encore enregistré",
@@ -249,7 +253,8 @@
       "finishGame": "Terminer le match",
       "saveGame": "Enregistrer le match",
       "newGame": "Réinitialiser (sans enregistrer)",
-      "overtimeBreakRunning": "Pause avant la prolongation en cours · reste : {{remaining}} ({{mode}})"
+      "overtimeBreakRunning": "Pause avant la prolongation en cours · reste : {{remaining}} ({{mode}})",
+      "advancedToggle": "Réglages de temps avancés"
     },
     "penalties": {
       "title": "Pénalités de temps",
@@ -265,7 +270,8 @@
       "expired": "expirée",
       "remaining": "{{time}} restantes",
       "remove": "Retirer",
-      "freeThrows": "Lancers francs pour l'adversaire"
+      "freeThrows": "Lancers francs pour l'adversaire",
+      "addToggle": "Ajouter une pénalité"
     },
     "freeThrows": {
       "title": "Lancers francs",
@@ -722,7 +728,9 @@
     "timerCuesSaveFailed": "Les paramètres du chronomètre n'ont pas pu être enregistrés.",
     "audioLoadFailed": "Les données audio n'ont pas pu être chargées.",
     "penaltyFreeThrowsSkipped": "Pénalité ajoutée pour l'équipe {{team}} – lancers francs non créés car une série est encore ouverte.",
-    "displaySet": "Écran {{display}} affiche maintenant : {{view}}."
+    "displaySet": "Écran {{display}} affiche maintenant : {{view}}.",
+    "scoreLogRemoved": "Panier supprimé, score ajusté.",
+    "scoreLogRemoveFailed": "Le panier n'a pas pu être supprimé."
   },
   "error": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
