@@ -170,8 +170,10 @@ export function deriveSpecialOutcomes({ tournament, summary, matches, groups, ki
     if (key) outcomes.set(group.betKey, { keys: [key], final: complete || Boolean(tournament?.is_completed) });
   });
 
-  if (savedMatches.length > 0) {
-    const value = savedMatches.reduce((sum, match) => sum + match.result.home + match.result.away, 0);
+  // Laufende Spiele zählen mit, sonst hinkt die Zwischensumme dem echten Spielstand nach.
+  const matchesWithResult = matches.filter((match) => match.result);
+  if (matchesWithResult.length > 0) {
+    const value = matchesWithResult.reduce((sum, match) => sum + match.result.home + match.result.away, 0);
     outcomes.set('total_baskets', { value, final: tournamentDone });
   }
 
