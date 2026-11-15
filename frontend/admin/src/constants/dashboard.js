@@ -16,6 +16,7 @@ export const PENALTY_PRESETS = [
 
 export const CONTROL_TABS = [
   { id: 'control', labelKey: 'tabs.control' },
+  { id: 'display', labelKey: 'tabs.display' },
   { id: 'schedule', labelKey: 'tabs.schedule' },
   { id: 'audio', labelKey: 'tabs.audio' },
   { id: 'history', labelKey: 'tabs.history' },

@@ -56,7 +56,8 @@
     "teams": "チーム",
     "tournaments": "大会",
     "export": "PDFエクスポート / 印刷",
-    "callit": "予想ゲーム"
+    "callit": "予想ゲーム",
+    "display": "ビーマー"
   },
   "displayViews": {
     "scoreboard": "ライブスコア",

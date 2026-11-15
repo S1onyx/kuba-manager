@@ -132,13 +132,6 @@ export function mutateScore(team, points, options = {}) {
   });
 }
 
-export function setScoreAbsolute(team, score) {
-  return request('/scoreboard/score/set', {
-    method: 'POST',
-    body: JSON.stringify({ team, score })
-  });
-}
-
 export function resetScoreboard() {
   return request('/scoreboard/score/reset', {
     method: 'POST'

@@ -119,6 +119,45 @@ export default function TimerControlCard() {
           </button>
         </form>
 
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleExtraTimeSubmit(extraTimeInput);
+          }}
+          style={{ display: 'grid', gap: '0.4rem', maxWidth: 'min(260px, 100%)' }}
+        >
+          <label style={{ fontSize: '0.85rem' }}>
+            {t('control.timer.extraTime')}
+            <input
+              style={{ marginTop: '0.35rem' }}
+              value={extraTimeInput}
+              onChange={(event) => {
+                setExtraTimeInput(event.target.value);
+                setExtraDirty(true);
+              }}
+              onBlur={() => handleExtraTimeSubmit(extraTimeInput)}
+              placeholder={t('control.timer.extraTimePlaceholder')}
+            />
+          </label>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+            {[
+              { label: '-30s', value: -30 },
+              { label: '-10s', value: -10 },
+              { label: '+10s', value: 10 },
+              { label: '+30s', value: 30 }
+            ].map((option) => (
+              <button
+                type="button"
+                key={option.label}
+                onClick={() => handleExtraTimeAdjust(option.value)}
+                style={{ padding: '0.35rem 0.85rem', fontSize: '0.85rem' }}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </form>
+
         <button
           type="button"
           className="btn-subtle"
@@ -172,45 +211,6 @@ export default function TimerControlCard() {
                 placeholder={t('control.timer.halftimePausePlaceholder')}
               />
             </label>
-          </form>
-
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              handleExtraTimeSubmit(extraTimeInput);
-            }}
-            style={{ display: 'grid', gap: '0.4rem' }}
-          >
-            <label style={{ fontSize: '0.85rem' }}>
-              {t('control.timer.extraTime')}
-              <input
-                style={{ marginTop: '0.35rem' }}
-                value={extraTimeInput}
-                onChange={(event) => {
-                  setExtraTimeInput(event.target.value);
-                  setExtraDirty(true);
-                }}
-                onBlur={() => handleExtraTimeSubmit(extraTimeInput)}
-                placeholder={t('control.timer.extraTimePlaceholder')}
-              />
-            </label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-              {[
-                { label: '-30s', value: -30 },
-                { label: '-10s', value: -10 },
-                { label: '+10s', value: 10 },
-                { label: '+30s', value: 30 }
-              ].map((option) => (
-                <button
-                  type="button"
-                  key={option.label}
-                  onClick={() => handleExtraTimeAdjust(option.value)}
-                  style={{ padding: '0.35rem 0.85rem', fontSize: '0.85rem' }}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
           </form>
         </div>
         ) : null}

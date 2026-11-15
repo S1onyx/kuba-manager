@@ -10,7 +10,6 @@ import FreeThrowCard from './FreeThrowCard.jsx';
 import OvertimeCard from './OvertimeCard.jsx';
 import ShootoutCard from './ShootoutCard.jsx';
 import TeamSelectionCard from './TeamSelectionCard.jsx';
-import DisplaySettingsCard from './DisplaySettingsCard.jsx';
 
 export default function ControlView({ onChangeMatch }) {
   const { t } = useTranslation();
@@ -58,7 +57,6 @@ export default function ControlView({ onChangeMatch }) {
         {t('control.teamSelection.toggleRename')}
       </button>
       {renameOpen ? <TeamSelectionCard /> : null}
-      <DisplaySettingsCard />
     </div>
   );
 }

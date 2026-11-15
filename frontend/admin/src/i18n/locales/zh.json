@@ -56,7 +56,8 @@
     "teams": "团队",
     "tournaments": "锦标赛",
     "export": "PDF导出 / 打印",
-    "callit": "竞猜游戏"
+    "callit": "竞猜游戏",
+    "display": "投影画面"
   },
   "displayViews": {
     "scoreboard": "实时比分",

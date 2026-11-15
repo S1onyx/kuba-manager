@@ -56,7 +56,8 @@
     "teams": "Teams",
     "tournaments": "Turniere",
     "export": "PDF-Export / Drucker",
-    "callit": "Tippschbiel"
+    "callit": "Tippschbiel",
+    "display": "Beamer"
   },
   "displayViews": {
     "scoreboard": "Live-Spielstand",

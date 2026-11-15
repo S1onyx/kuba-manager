@@ -56,7 +56,8 @@
     "teams": "Csapatok",
     "tournaments": "Tornák",
     "export": "PDF-export / Nyomtatás",
-    "callit": "Tippjáték"
+    "callit": "Tippjáték",
+    "display": "Projektorok"
   },
   "displayViews": {
     "scoreboard": "Élő állás",

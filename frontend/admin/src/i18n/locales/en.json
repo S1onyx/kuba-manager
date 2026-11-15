@@ -56,7 +56,8 @@
     "teams": "Teams",
     "tournaments": "Tournaments",
     "export": "PDF Export / Print",
-    "callit": "Prediction game"
+    "callit": "Prediction game",
+    "display": "Displays"
   },
   "displayViews": {
     "scoreboard": "Live Score",

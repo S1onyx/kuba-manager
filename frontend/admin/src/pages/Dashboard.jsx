@@ -4,6 +4,7 @@ import AdminLayout from '../components/layout/AdminLayout.jsx';
 import ScoreboardSummary from '../components/dashboard/ScoreboardSummary.jsx';
 import SidebarNavigation from '../components/dashboard/SidebarNavigation.jsx';
 import ControlTab from '../components/dashboard/ControlTab.jsx';
+import DisplayTab from '../components/dashboard/DisplayTab.jsx';
 import AudioTab from '../components/dashboard/AudioTab.jsx';
 import HistoryTab from '../components/dashboard/HistoryTab.jsx';
 import PlayersTab from '../components/dashboard/PlayersTab.jsx';
@@ -58,7 +59,6 @@ export default function Dashboard() {
     initializeStateFromScoreboard: scoreboardCtrl.initializeStateFromScoreboard,
     setTeamDirty: scoreboardCtrl.setTeamDirty,
     setPenaltyForms: scoreboardCtrl.setPenaltyForms,
-    setManualDirty: scoreboardCtrl.setManualDirty,
     setContextForm: matchContext.setContextForm,
     setContextFormDirty: matchContext.setContextFormDirty,
     updateMessage: feedback.updateMessage,
@@ -82,8 +82,6 @@ export default function Dashboard() {
         displayViewPending: scoreboardCtrl.displayViewPending,
         teamForm: scoreboardCtrl.teamForm,
         teamDirty: scoreboardCtrl.teamDirty,
-        manualScores: scoreboardCtrl.manualScores,
-        manualDirty: scoreboardCtrl.manualDirty,
         selectedScorer: scoreboardCtrl.selectedScorer,
         timerInput: scoreboardCtrl.timerInput,
         submittingTimer: scoreboardCtrl.submittingTimer,
@@ -95,8 +93,6 @@ export default function Dashboard() {
         handleTeamSelectChange: scoreboardCtrl.handleTeamSelectChange,
         handleTeamSubmit: scoreboardCtrl.handleTeamSubmit,
         handleScore: scoreboardCtrl.handleScore,
-        handleManualScoreChange: scoreboardCtrl.handleManualScoreChange,
-        handleManualScoreSubmit: scoreboardCtrl.handleManualScoreSubmit,
         handleResetScores: scoreboardCtrl.handleResetScores,
         handleRemoveScoreEvent: scoreboardCtrl.handleRemoveScoreEvent,
         handlePenaltyFormChange: scoreboardCtrl.handlePenaltyFormChange,
@@ -124,7 +120,6 @@ export default function Dashboard() {
         setHalftimePauseDirty: scoreboardCtrl.setHalftimePauseDirty,
         setExtraDirty: scoreboardCtrl.setExtraDirty,
         setTeamDirty: scoreboardCtrl.setTeamDirty,
-        setManualDirty: scoreboardCtrl.setManualDirty,
         setPenaltyForms: scoreboardCtrl.setPenaltyForms
       },
       scoreboardActions: {
@@ -191,6 +186,8 @@ export default function Dashboard() {
       >
         {activeTab === 'control' ? (
           <ControlTab />
+        ) : activeTab === 'display' ? (
+          <DisplayTab />
         ) : activeTab === 'schedule' ? (
           <ScheduleTab />
         ) : activeTab === 'audio' ? (

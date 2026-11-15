@@ -14,7 +14,6 @@ import {
   setExtraTime,
   setHalftime,
   setHalftimePause,
-  setScoreAbsolute,
   setScoreboardTimer,
   clearGame,
   startScoreboardTimer,
@@ -32,8 +31,6 @@ export default function useScoreboardCore({ updateMessage }) {
   const [loading, setLoading] = useState(true);
   const [teamForm, setTeamForm] = useState({ teamAName: '', teamBName: '', teamAId: '', teamBId: '' });
   const [teamDirty, setTeamDirty] = useState(false);
-  const [manualScores, setManualScores] = useState({ a: '', b: '' });
-  const [manualDirty, setManualDirty] = useState({ a: false, b: false });
   const [selectedScorer, setSelectedScorer] = useState({ a: '', b: '' });
   const [timerInput, setTimerInput] = useState('');
   const [submittingTimer, setSubmittingTimer] = useState(false);
@@ -55,11 +52,6 @@ export default function useScoreboardCore({ updateMessage }) {
         teamAId: data.teamAId ? String(data.teamAId) : '',
         teamBId: data.teamBId ? String(data.teamBId) : ''
       });
-      setManualScores({
-        a: String(data.scoreA ?? 0),
-        b: String(data.scoreB ?? 0)
-      });
-      setManualDirty({ a: false, b: false });
       setPenaltyForms(createPenaltyForms());
       setHalftimeInput(formatTime(data.halftimeSeconds ?? 0));
       setHalftimePauseInput(formatTime(data.halftimePauseSeconds ?? 0));
@@ -116,25 +108,6 @@ export default function useScoreboardCore({ updateMessage }) {
         setExtraTimeInput(formatTime(payload.extraSeconds ?? 0));
       }
 
-      setManualScores((prev) => {
-        let next = prev;
-        if (!manualDirty.a) {
-          const target = String(payload.scoreA ?? 0);
-          if (prev.a !== target) {
-            next = next === prev ? { ...prev } : next;
-            next.a = target;
-          }
-        }
-        if (!manualDirty.b) {
-          const target = String(payload.scoreB ?? 0);
-          if (prev.b !== target) {
-            next = next === prev ? { ...prev } : next;
-            next.b = target;
-          }
-        }
-        return next;
-      });
-
       setSelectedScorer((prev) => {
         const next = { ...prev };
         ['a', 'b'].forEach((teamKey) => {
@@ -168,7 +141,7 @@ export default function useScoreboardCore({ updateMessage }) {
 
     socket.on('scoreboard:update', handleUpdate);
     return () => socket.off('scoreboard:update', handleUpdate);
-  }, [teamDirty, halftimeDirty, halftimePauseDirty, extraDirty, manualDirty]);
+  }, [teamDirty, halftimeDirty, halftimePauseDirty, extraDirty]);
 
   const handleTeamInputChange = useCallback((field, value) => {
     setTeamDirty(true);
@@ -280,39 +253,9 @@ export default function useScoreboardCore({ updateMessage }) {
     [scoreboard?.players, selectedScorer, updateMessage, t]
   );
 
-  const handleManualScoreChange = useCallback((team, value) => {
-    setManualScores((prev) => ({ ...prev, [team]: value }));
-    setManualDirty((prev) => ({ ...prev, [team]: true }));
-  }, []);
-
-  const handleManualScoreSubmit = useCallback(
-    async (team) => {
-      const rawValue = manualScores[team];
-      const numeric = Number(rawValue);
-
-      if (!Number.isFinite(numeric) || numeric < 0) {
-        updateMessage('error', t('feedback.invalidScoreValue'));
-        return false;
-      }
-
-      try {
-        await setScoreAbsolute(team, Math.trunc(numeric));
-        setManualDirty((prev) => ({ ...prev, [team]: false }));
-        updateMessage('info', t('feedback.scoreSet', { team: team.toUpperCase() }));
-        return true;
-      } catch (err) {
-        console.error(err);
-        updateMessage('error', formatApiError(err, t, 'feedback.scoreSetFailed'));
-        return false;
-      }
-    },
-    [manualScores, updateMessage, t]
-  );
-
   const handleResetScores = useCallback(async () => {
     try {
       await resetScoreboard();
-      setManualDirty({ a: false, b: false });
       updateMessage('info', t('feedback.scoresReset'));
     } catch (err) {
       console.error(err);
@@ -549,7 +492,6 @@ export default function useScoreboardCore({ updateMessage }) {
       if (nextState && typeof nextState === 'object') {
         setScoreboard(nextState);
       }
-      setManualDirty({ a: false, b: false });
       updateMessage('info', t('feedback.gameFinished'));
       return true;
     } catch (err) {
@@ -596,7 +538,6 @@ export default function useScoreboardCore({ updateMessage }) {
         const newState = await clearGame();
         initializeStateFromScoreboard(newState);
         setTeamDirty(false);
-        setManualDirty({ a: false, b: false });
         setPenaltyForms(createPenaltyForms());
         setTimerInput('');
         updateMessage('info', t('feedback.newGamePrepared'));
@@ -629,7 +570,6 @@ export default function useScoreboardCore({ updateMessage }) {
         });
         initializeStateFromScoreboard(finalState);
         setTeamDirty(false);
-        setManualDirty({ a: false, b: false });
         setPenaltyForms(createPenaltyForms());
         setTimerInput('');
         updateMessage('info', t('control.testGame.started'));
@@ -720,8 +660,6 @@ export default function useScoreboardCore({ updateMessage }) {
     loading,
     teamForm,
     teamDirty,
-    manualScores,
-    manualDirty,
     selectedScorer,
     timerInput,
     submittingTimer,
@@ -737,8 +675,6 @@ export default function useScoreboardCore({ updateMessage }) {
     statusLabel,
     liveStateLabel,
     setTeamDirty,
-    setManualScores,
-    setManualDirty,
     setPenaltyForms,
     setSelectedScorer,
     setTimerInput,
@@ -752,8 +688,6 @@ export default function useScoreboardCore({ updateMessage }) {
     handleTeamSelectChange,
     handleTeamSubmit,
     handleScore,
-    handleManualScoreChange,
-    handleManualScoreSubmit,
     handleResetScores,
     handlePenaltyFormChange,
     handlePenaltySubmit,

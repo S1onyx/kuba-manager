@@ -56,7 +56,8 @@
     "teams": "Teams",
     "tournaments": "Turniere",
     "export": "PDF-Export / Drucken",
-    "callit": "Tippspiel"
+    "callit": "Tippspiel",
+    "display": "Beamer"
   },
   "displayViews": {
     "scoreboard": "Live-Spielstand",

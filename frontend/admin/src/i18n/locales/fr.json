@@ -56,7 +56,8 @@
     "teams": "Équipes",
     "tournaments": "Tournois",
     "export": "Export PDF / Impression",
-    "callit": "Pronostics"
+    "callit": "Pronostics",
+    "display": "Vidéoprojecteurs"
   },
   "displayViews": {
     "scoreboard": "Score en direct",

@@ -35,7 +35,6 @@ export default function useScheduleManager({
   initializeStateFromScoreboard,
   setTeamDirty,
   setPenaltyForms,
-  setManualDirty,
   setContextForm,
   setContextFormDirty,
   updateMessage,
@@ -584,7 +583,6 @@ export default function useScheduleManager({
         initializeStateFromScoreboard(nextState);
         setTeamDirty(false);
         setPenaltyForms(createPenaltyForms());
-        setManualDirty({ a: false, b: false });
         setContextForm({
           tournamentId: nextState.tournamentId ? String(nextState.tournamentId) : '',
           stageType: nextState.stageType ?? '',
@@ -609,7 +607,6 @@ export default function useScheduleManager({
       initializeStateFromScoreboard,
       setTeamDirty,
       setPenaltyForms,
-      setManualDirty,
       setContextForm,
       setContextFormDirty,
       updateMessage,

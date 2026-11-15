@@ -11,10 +11,7 @@ export default function ScoreControlCard() {
     scoreboard: {
       scoreboard,
       selectedScorer,
-      manualScores,
       handleScore,
-      handleManualScoreChange,
-      handleManualScoreSubmit,
       handleResetScores,
       handleRemoveScoreEvent
     },
@@ -99,34 +96,6 @@ export default function ScoreControlCard() {
                   </button>
                 ))}
               </div>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                {POINT_OPTIONS.map((value) => (
-                  <button
-                    key={`${teamKey}-minus-${value}`}
-                    type="button"
-                    onClick={() => handleScore(teamKey, -value)}
-                  >
-                    -{value}
-                  </button>
-                ))}
-              </div>
-
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  handleManualScoreSubmit(teamKey);
-                }}
-                style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <input
-                  type="number"
-                  min="0"
-                  value={manualScores[teamKey]}
-                  onChange={(event) => handleManualScoreChange(teamKey, event.target.value)}
-                  style={{ width: '5rem' }}
-                />
-                <button type="submit">{t('control.score.set')}</button>
-              </form>
             </div>
           );
         })}
