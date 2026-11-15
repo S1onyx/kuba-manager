@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { getSaveStatus } from '../../../utils/gameStatus.js';
 import PanelCard from '../../common/PanelCard.jsx';
 import { useDashboard } from '../../../context/DashboardContext.jsx';
 import { formatTime } from '../../../utils/formatters.js';
@@ -17,9 +16,6 @@ export default function TimerControlCard() {
       handleStart,
       handlePause,
       handleTimerSubmit,
-      handleFinishGame,
-      handleSaveGame,
-      handleNewGame,
       handleHalftimeSubmit,
       handleHalftimePauseSubmit,
       handleExtraTimeSubmit,
@@ -35,21 +31,19 @@ export default function TimerControlCard() {
       setExtraDirty
     },
     scoreboardMeta: { formattedRemaining, statusLabel },
-    audio: { timerCueSettings, timerCueBusy, handleTimerCueSave },
-    ui,
-    history
+    audio: { timerCueSettings, timerCueBusy, handleTimerCueSave }
   } = useDashboard();
 
   const autoStart = Boolean(timerCueSettings?.halftimeAutoStart);
-  const saveStatus = getSaveStatus(scoreboard);
 
   return (
     <PanelCard
       title={t('control.timer.title')}
       description={t('control.timer.description')}
+      compact
     >
       <div style={{ display: 'grid', gap: '1.1rem' }}>
-        <div className="admin-timer-bar">
+        <div className={`admin-timer-bar${scoreboard.isRunning ? ' admin-timer-bar--running' : ''}`}>
           <div style={{ display: 'grid', gap: '0.35rem' }}>
             <span style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.18em', opacity: 0.65 }}>
               {t('control.timer.remaining')}
@@ -140,10 +134,10 @@ export default function TimerControlCard() {
                   setHalftimeInput(event.target.value);
                   setHalftimeDirty(true);
                 }}
+                onBlur={() => handleHalftimeSubmit(halftimeInput)}
                 placeholder={t('control.timer.halftimePlaceholder')}
               />
             </label>
-            <button type="submit">{t('common.save')}</button>
           </form>
 
           <form
@@ -162,10 +156,10 @@ export default function TimerControlCard() {
                   setHalftimePauseInput(event.target.value);
                   setHalftimePauseDirty(true);
                 }}
+                onBlur={() => handleHalftimePauseSubmit(halftimePauseInput)}
                 placeholder={t('control.timer.halftimePausePlaceholder')}
               />
             </label>
-            <button type="submit">{t('common.save')}</button>
           </form>
 
           <form
@@ -184,6 +178,7 @@ export default function TimerControlCard() {
                   setExtraTimeInput(event.target.value);
                   setExtraDirty(true);
                 }}
+                onBlur={() => handleExtraTimeSubmit(extraTimeInput)}
                 placeholder={t('control.timer.extraTimePlaceholder')}
               />
             </label>
@@ -204,48 +199,7 @@ export default function TimerControlCard() {
                 </button>
               ))}
             </div>
-            <button type="submit">{t('common.save')}</button>
           </form>
-        </div>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-          <button
-            type="button"
-            onClick={() =>
-              handleFinishGame()
-            }
-            className="btn-danger"
-          >
-            {t('control.timer.finishGame')}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              handleSaveGame({
-                onSaved: () => {
-                  history.loadHistory();
-                }
-              })
-            }
-            disabled={scoreboard.isRunning || saveStatus === 'saved'}
-            className={saveStatus === 'needsSave' || saveStatus === 'changed' ? 'btn-save-needed' : undefined}
-            style={{ background: 'rgba(11,26,43,0.95)', color: '#fff' }}
-          >
-            {saveStatus === 'saved' ? t('control.saveBanner.savedButton') : t('control.timer.saveGame')}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              handleNewGame({
-                onReset: () => {
-                  history.loadHistory();
-                  ui.setActiveTab('control');
-                }
-              })
-            }
-          >
-            {t('control.timer.newGame')}
-          </button>
         </div>
       </div>
     </PanelCard>

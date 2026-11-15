@@ -110,7 +110,8 @@ export default function Dashboard() {
         handlePause: scoreboardCtrl.handlePause,
         handleFinishGame: scoreboardCtrl.handleFinishGame,
         handleSaveGame: scoreboardCtrl.handleSaveGame,
-        handleNewGame: scoreboardCtrl.handleNewGame
+        handleNewGame: scoreboardCtrl.handleNewGame,
+        handleStartTestGame: scoreboardCtrl.handleStartTestGame
       },
       scoreboardState: {
         setSelectedScorer: scoreboardCtrl.setSelectedScorer,

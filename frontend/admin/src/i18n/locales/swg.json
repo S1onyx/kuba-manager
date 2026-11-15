@@ -177,7 +177,8 @@
       "nameLabel": "Name {{team}}",
       "dirtyHint": "Änderonge noh net übernomma.",
       "submit": "Teams übernehma",
-      "loading": "Teams wern gladä..."
+      "loading": "Teams wern gladä...",
+      "toggleRename": "Teams omnenna"
     },
     "score": {
       "title": "Punktestand",
@@ -297,7 +298,21 @@
       "startNow": "Verlängerung jetzt opfeifa",
       "cancel": "Verlängerung abbrecha",
       "failed": "Aktion hot ned klappt."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Testspiel",
+      "cardDescription": "Spiel ohne Turnierbezug zom Teschta von alle Funktione (Uhr, Pünkt, Strafa, Freiwürf, Verlängerong, Azeiga).",
+      "start": "Testspiel starta",
+      "teamAName": "Team A (Test)",
+      "teamBName": "Team B (Test)",
+      "started": "Testspiel gstartet.",
+      "failed": "Testspiel hot net gstartet werda kenna."
+    },
+    "picker": {
+      "title": "Match auswähla",
+      "description": "Wähl a Spiel aus'm Spielplan, trag Teams manuell ei, oder start a Testspiel."
+    },
+    "changeMatch": "Match wechsla"
   },
   "schedule": {
     "optionStart": "Start {{time}}",

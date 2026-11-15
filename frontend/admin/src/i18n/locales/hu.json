@@ -177,7 +177,8 @@
       "nameLabel": "{{team}} neve",
       "dirtyHint": "A módosítások még nincsenek átvezetve.",
       "submit": "Csapatok átvétele",
-      "loading": "Csapatok betöltése..."
+      "loading": "Csapatok betöltése...",
+      "toggleRename": "Csapatok átnevezése"
     },
     "score": {
       "title": "Pontállás",
@@ -297,7 +298,21 @@
       "startNow": "Hosszabbítás indítása most",
       "cancel": "Hosszabbítás megszakítása",
       "failed": "A művelet sikertelen."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Tesztmérkőzés",
+      "cardDescription": "Torna nélküli mérkőzés az összes funkció (óra, pontszám, büntetések, büntetődobások, hosszabbítás, kijelzők) kipróbálásához.",
+      "start": "Tesztmérkőzés indítása",
+      "teamAName": "A csapat (teszt)",
+      "teamBName": "B csapat (teszt)",
+      "started": "Tesztmérkőzés elindítva.",
+      "failed": "A tesztmérkőzést nem sikerült elindítani."
+    },
+    "picker": {
+      "title": "Mérkőzés kiválasztása",
+      "description": "Válassz mérkőzést a programból, add meg a csapatokat kézzel, vagy indíts egy tesztmérkőzést."
+    },
+    "changeMatch": "Mérkőzés módosítása"
   },
   "schedule": {
     "optionStart": "Kezdés {{time}}",

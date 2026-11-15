@@ -175,7 +175,8 @@
       "nameLabel": "{{team}}名称",
       "dirtyHint": "更改尚未应用。",
       "submit": "应用团队",
-      "loading": "正在加载团队..."
+      "loading": "正在加载团队...",
+      "toggleRename": "重命名队伍"
     },
     "score": {
       "title": "比分",
@@ -295,7 +296,21 @@
       "startNow": "立即开始加时赛",
       "cancel": "取消加时赛",
       "failed": "操作失败。"
-    }
+    },
+    "testGame": {
+      "cardTitle": "测试比赛",
+      "cardDescription": "不关联任何赛事的比赛，用于测试所有功能（计时、比分、犯规、罚球、加时、显示屏）。",
+      "start": "开始测试比赛",
+      "teamAName": "A队（测试）",
+      "teamBName": "B队（测试）",
+      "started": "测试比赛已开始。",
+      "failed": "无法开始测试比赛。"
+    },
+    "picker": {
+      "title": "选择比赛",
+      "description": "从赛程中选择比赛，手动输入队伍，或开始一场测试比赛。"
+    },
+    "changeMatch": "更换比赛"
   },
   "schedule": {
     "optionStart": "开始 {{time}}",

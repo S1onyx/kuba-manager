@@ -50,6 +50,7 @@ export default function FreeThrowCard() {
   } = useDashboard();
   const [form, setForm] = useState({ team: 'a', playerId: '', total: DEFAULT_COUNT });
   const [busy, setBusy] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   if (!scoreboard) return null;
   const series = scoreboard.freeThrows;
@@ -105,8 +106,14 @@ export default function FreeThrowCard() {
 
   if (!series) {
     return (
-      <PanelCard title={t('control.freeThrows.title')} description={t('control.freeThrows.description')}>
-        {startForm}
+      <PanelCard title={t('control.freeThrows.title')} description={expanded ? t('control.freeThrows.description') : undefined} compact>
+        {expanded ? (
+          startForm
+        ) : (
+          <button type="button" onClick={() => setExpanded(true)}>
+            {t('control.freeThrows.start')}
+          </button>
+        )}
       </PanelCard>
     );
   }
@@ -121,6 +128,7 @@ export default function FreeThrowCard() {
       title={t('control.freeThrows.titleRunning', { team: teamName(series.team), made: status.made, total: series.total })}
       description={series.source === 'penalty' ? t('control.freeThrows.fromPenalty') : t('control.freeThrows.description')}
       tone="accent"
+      compact
     >
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
         <ShooterSelect

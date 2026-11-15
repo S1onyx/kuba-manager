@@ -1,8 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canStartOvertime, canStartShootout, getSaveStatus, isOvertimeBreak } from '../src/utils/gameStatus.js';
+import { canStartOvertime, canStartShootout, getSaveStatus, hasActiveMatch, isOvertimeBreak } from '../src/utils/gameStatus.js';
 
 const base = { teamAId: 1, teamBId: 2, scheduleCode: 'GRP_A_R1_M1', scoreA: 4, scoreB: 2, remainingSeconds: 120, durationSeconds: 600, isRunning: false, stageType: 'group', saveState: 'unsaved' };
+
+const defaultTeams = { teamAName: 'Team A', teamBName: 'Team B', scoreA: 0, scoreB: 0, remainingSeconds: 600, durationSeconds: 600 };
+
+test('Match aktiv: Spielplan-/Team-/Testspiel-Zustand erkannt, leerer Grundzustand nicht', () => {
+  assert.equal(hasActiveMatch(null), false);
+  assert.equal(hasActiveMatch(defaultTeams), false);
+  assert.equal(hasActiveMatch({ ...defaultTeams, teamAId: 1 }), true);
+  assert.equal(hasActiveMatch({ ...defaultTeams, scheduleCode: 'GRP_A_R1_M1' }), true);
+  assert.equal(hasActiveMatch({ ...defaultTeams, teamAName: 'Team A (Test)' }), true);
+  assert.equal(hasActiveMatch({ ...defaultTeams, remainingSeconds: 599 }), true);
+  assert.equal(hasActiveMatch({ ...defaultTeams, scoreA: 1 }), true);
+});
 
 test('Speicherstatus für Live-Steuerung', () => {
   assert.equal(getSaveStatus(null), 'none');

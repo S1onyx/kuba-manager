@@ -22,6 +22,7 @@ export default function ScoreControlCard() {
     <PanelCard
       title={t('control.score.title')}
       description={t('control.score.description')}
+      compact
     >
       <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center', textAlign: 'center' }}>
         {['a', 'b'].map((teamKey) => {

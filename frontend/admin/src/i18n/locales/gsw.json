@@ -177,7 +177,8 @@
       "nameLabel": "Name {{team}}",
       "dirtyHint": "Änderige no nid überno.",
       "submit": "Teams überneh",
-      "loading": "Teams werde glade..."
+      "loading": "Teams werde glade...",
+      "toggleRename": "Teams umbenenne"
     },
     "score": {
       "title": "Pünktstand",
@@ -297,7 +298,21 @@
       "startNow": "Verlängerig jetzt aapfiife",
       "cancel": "Verlängerig abbräche",
       "failed": "Aktion het nöd klappt."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Testspiel",
+      "cardDescription": "Spiel ohni Turnierbezug zum Teste vo allne Funktione (Uhr, Pünkt, Strafe, Freiwürf, Verlängerig, Azeige).",
+      "start": "Testspiel starte",
+      "teamAName": "Team A (Test)",
+      "teamBName": "Team B (Test)",
+      "started": "Testspiel gstartet.",
+      "failed": "Testspiel het nid gstartet werde chönne."
+    },
+    "picker": {
+      "title": "Match uswähle",
+      "description": "Wähl es Spiel us em Spielplan, trag Teams manuell ii, oder start es Testspiel."
+    },
+    "changeMatch": "Match wechsle"
   },
   "schedule": {
     "optionStart": "Start {{time}}",

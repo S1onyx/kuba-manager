@@ -44,6 +44,7 @@ export default function OvertimeCard() {
           pause: formatTime(OVERTIME_PAUSE_SECONDS)
         })}
         tone="accent"
+        compact
       >
         <div>
           <button type="button" disabled={busy} onClick={() => run(() => startOvertime())}>
@@ -62,6 +63,7 @@ export default function OvertimeCard() {
         duration: formatTime(scoreboard.overtime.durationSeconds ?? 0)
       })}
       tone="accent"
+      compact
     >
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <button type="button" disabled={busy} onClick={() => run(() => handleStart())}>

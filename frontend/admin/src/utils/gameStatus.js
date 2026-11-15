@@ -22,6 +22,17 @@ export function canStartShootout(scoreboard) {
   return Boolean(scoreboard?.overtime) && !scoreboard.shootout && isKnockoutDraw(scoreboard) && isClockOver(scoreboard);
 }
 
+// Ob gerade ein Match läuft (Spielplan, manuelle Teams oder Testspiel) - steuert,
+// ob die Match-Auswahl oder die Live-Steuerung angezeigt wird.
+export function hasActiveMatch(scoreboard) {
+  if (!scoreboard) return false;
+  const hasTeamIdentity = Boolean(scoreboard.teamAId || scoreboard.teamBId || scoreboard.scheduleCode);
+  const hasCustomNames = scoreboard.teamAName !== 'Team A' || scoreboard.teamBName !== 'Team B';
+  const hasScore = (scoreboard.scoreA ?? 0) + (scoreboard.scoreB ?? 0) > 0;
+  const clockStarted = (scoreboard.remainingSeconds ?? 0) < (scoreboard.durationSeconds ?? 0);
+  return hasTeamIdentity || hasCustomNames || hasScore || clockStarted;
+}
+
 export function getSaveStatus(scoreboard) {
   if (!scoreboard) return 'none';
   const hasMatch =

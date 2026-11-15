@@ -177,7 +177,8 @@
       "nameLabel": "Nom de {{team}}",
       "dirtyHint": "Modifications pas encore appliquées.",
       "submit": "Appliquer les équipes",
-      "loading": "Chargement des équipes..."
+      "loading": "Chargement des équipes...",
+      "toggleRename": "Renommer les équipes"
     },
     "score": {
       "title": "Score",
@@ -297,7 +298,21 @@
       "startNow": "Lancer la prolongation maintenant",
       "cancel": "Annuler la prolongation",
       "failed": "Action échouée."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Match de test",
+      "cardDescription": "Match sans tournoi, pour tester toutes les fonctions (chronomètre, score, fautes, lancers francs, prolongation, affichages).",
+      "start": "Démarrer un match de test",
+      "teamAName": "Équipe A (test)",
+      "teamBName": "Équipe B (test)",
+      "started": "Match de test démarré.",
+      "failed": "Impossible de démarrer le match de test."
+    },
+    "picker": {
+      "title": "Choisir un match",
+      "description": "Choisissez un match du calendrier, saisissez les équipes manuellement, ou démarrez un match de test."
+    },
+    "changeMatch": "Changer de match"
   },
   "schedule": {
     "optionStart": "Début {{time}}",

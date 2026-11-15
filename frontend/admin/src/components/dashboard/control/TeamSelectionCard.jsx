@@ -19,6 +19,7 @@ export default function TeamSelectionCard() {
     <PanelCard
       title={t('control.teamSelection.title')}
       description={t('control.teamSelection.description')}
+      compact
     >
       <form
         onSubmit={(event) => {

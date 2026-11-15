@@ -17,6 +17,7 @@ import {
   setScoreboardTimer,
   clearGame,
   startScoreboardTimer,
+  updateMatchContext,
   updateTeams,
   fetchScoreboard
 } from '../utils/api.js';
@@ -591,6 +592,38 @@ export default function useScoreboardCore({ updateMessage }) {
     [scoreboard?.scoreA, scoreboard?.scoreB, scoreboard?.remainingSeconds, scoreboard?.durationSeconds, initializeStateFromScoreboard, updateMessage, t]
   );
 
+  // Testspiel: Grundzustand ohne Turnierbezug, nur zum Durchklicken aller Funktionen.
+  const handleStartTestGame = useCallback(
+    async () => {
+      const hasProgress =
+        (scoreboard?.scoreA ?? 0) + (scoreboard?.scoreB ?? 0) > 0 ||
+        (scoreboard?.remainingSeconds ?? 0) < (scoreboard?.durationSeconds ?? 0);
+      if (hasProgress && !window.confirm(t('feedback.confirmResetGame'))) {
+        return false;
+      }
+      try {
+        await clearGame();
+        await updateMatchContext({ tournamentId: null, stageType: null, stageLabel: '' });
+        const finalState = await updateTeams({
+          teamAName: t('control.testGame.teamAName'),
+          teamBName: t('control.testGame.teamBName')
+        });
+        initializeStateFromScoreboard(finalState);
+        setTeamDirty(false);
+        setManualDirty({ a: false, b: false });
+        setPenaltyForms(createPenaltyForms());
+        setTimerInput('');
+        updateMessage('info', t('control.testGame.started'));
+        return true;
+      } catch (err) {
+        console.error(err);
+        updateMessage('error', formatApiError(err, t, 'control.testGame.failed'));
+        return false;
+      }
+    },
+    [scoreboard?.scoreA, scoreboard?.scoreB, scoreboard?.remainingSeconds, scoreboard?.durationSeconds, initializeStateFromScoreboard, updateMessage, t]
+  );
+
   const handleDisplayViewChange = useCallback(
     async (targetView, { display = '1', callitTournamentId } = {}) => {
       const normalized = typeof targetView === 'string' ? targetView : '';
@@ -716,6 +749,7 @@ export default function useScoreboardCore({ updateMessage }) {
     handleFinishGame,
     handleSaveGame,
     handleNewGame,
+    handleStartTestGame,
     handleDisplayViewChange,
     refreshActiveTeams,
     initializeStateFromScoreboard,

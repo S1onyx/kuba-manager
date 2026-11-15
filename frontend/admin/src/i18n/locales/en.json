@@ -177,7 +177,8 @@
       "nameLabel": "{{team}} name",
       "dirtyHint": "Changes not applied yet.",
       "submit": "Apply teams",
-      "loading": "Loading teams..."
+      "loading": "Loading teams...",
+      "toggleRename": "Rename teams"
     },
     "score": {
       "title": "Score",
@@ -297,7 +298,21 @@
       "startNow": "Start overtime now",
       "cancel": "Cancel overtime",
       "failed": "Action failed."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Test game",
+      "cardDescription": "Game with no tournament, for testing every feature (clock, scoring, penalties, free throws, overtime, displays).",
+      "start": "Start test game",
+      "teamAName": "Team A (Test)",
+      "teamBName": "Team B (Test)",
+      "started": "Test game started.",
+      "failed": "Could not start test game."
+    },
+    "picker": {
+      "title": "Select match",
+      "description": "Pick a match from the schedule, enter teams manually, or start a test game."
+    },
+    "changeMatch": "Change match"
   },
   "schedule": {
     "optionStart": "Start {{time}}",

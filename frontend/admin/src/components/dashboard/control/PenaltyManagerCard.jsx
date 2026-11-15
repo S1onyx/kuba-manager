@@ -20,6 +20,7 @@ export default function PenaltyManagerCard() {
     <PanelCard
       title={t('control.penalties.title')}
       description={t('control.penalties.description')}
+      compact
     >
       <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
         {['a', 'b'].map((teamKey) => {

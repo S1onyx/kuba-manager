@@ -19,6 +19,7 @@ export default function DisplaySettingsCard() {
     <PanelCard
       title={t('control.display.title')}
       description={t('control.display.description')}
+      compact
     >
       <div style={{ display: 'grid', gap: '0.75rem' }}>
         {DISPLAY_SLOTS.map((slot) => (

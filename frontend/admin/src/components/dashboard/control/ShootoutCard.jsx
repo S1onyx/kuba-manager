@@ -56,7 +56,7 @@ export default function ShootoutCard() {
 
   if (!shootout) {
     return (
-      <PanelCard title={t('control.shootout.title')} description={t('control.shootout.drawHint')} tone="accent">
+      <PanelCard title={t('control.shootout.title')} description={t('control.shootout.drawHint')} tone="accent" compact>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'end' }}>
           <label style={{ display: 'grid', gap: '0.3rem' }}>
             {t('control.shootout.firstTeam')}
@@ -86,6 +86,7 @@ export default function ShootoutCard() {
       title={t('control.shootout.titleRunning', { a: status.hits.a, b: status.hits.b })}
       description={t('control.shootout.regularScore', { a: shootout.regularScoreA, b: shootout.regularScoreB })}
       tone="accent"
+      compact
     >
       <p style={{ margin: 0, fontWeight: 600, color: status.decided ? '#4ade80' : '#ffe081' }}>{statusText}</p>
       <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>

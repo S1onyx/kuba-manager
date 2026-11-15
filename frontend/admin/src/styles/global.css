@@ -441,12 +441,12 @@ a {
 }
 
 .btn-danger {
-  background: rgba(211, 47, 47, 0.85);
+  background: var(--danger);
   color: #fff;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: rgba(211, 47, 47, 1);
+  filter: brightness(1.1);
 }
 
 .card-item {
@@ -524,6 +524,44 @@ a {
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(8, 20, 35, 0.55);
+}
+
+.admin-timer-bar--running {
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px rgba(122, 229, 130, 0.25);
+}
+
+/* Live-Steuerung: kompakte Zeilen, damit die Karten ohne Scrollen auf einen Bildschirm passen. */
+.control-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.control-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 20, 35, 0.55);
+}
+
+.control-status-bar__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.control-status-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .admin-timer-bar__controls {
@@ -1062,23 +1100,6 @@ a {
   }
 }
 
-.save-banner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-lg);
-}
-
-.save-banner__button {
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 0.7rem 1.4rem !important;
-}
-
-.save-banner--pulse,
 .btn-save-needed {
   animation: save-pulse 1.6s ease-in-out infinite;
 }
@@ -1095,7 +1116,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .save-banner--pulse,
   .btn-save-needed {
     animation: none;
   }

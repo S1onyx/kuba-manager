@@ -175,7 +175,8 @@
       "nameLabel": "{{team}}の名前",
       "dirtyHint": "変更がまだ適用されていません。",
       "submit": "チームを適用",
-      "loading": "チームを読み込み中..."
+      "loading": "チームを読み込み中...",
+      "toggleRename": "チーム名を変更"
     },
     "score": {
       "title": "スコア",
@@ -295,7 +296,21 @@
       "startNow": "今すぐ延長戦を開始",
       "cancel": "延長戦を取り消す",
       "failed": "操作に失敗しました。"
-    }
+    },
+    "testGame": {
+      "cardTitle": "テスト試合",
+      "cardDescription": "トーナメントに関連しないテスト用の試合（タイマー、得点、ペナルティ、フリースロー、延長戦、ディスプレイ）。",
+      "start": "テスト試合を開始",
+      "teamAName": "チームA（テスト）",
+      "teamBName": "チームB（テスト）",
+      "started": "テスト試合を開始しました。",
+      "failed": "テスト試合を開始できませんでした。"
+    },
+    "picker": {
+      "title": "試合を選択",
+      "description": "スケジュールから試合を選ぶか、チームを手動で入力するか、テスト試合を開始してください。"
+    },
+    "changeMatch": "試合を変更"
   },
   "schedule": {
     "optionStart": "開始 {{time}}",

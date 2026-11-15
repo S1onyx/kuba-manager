@@ -177,7 +177,8 @@
       "nameLabel": "Name {{team}}",
       "dirtyHint": "Änderungen noch nicht übernommen.",
       "submit": "Teams übernehmen",
-      "loading": "Teams werden geladen..."
+      "loading": "Teams werden geladen...",
+      "toggleRename": "Teams umbenennen"
     },
     "score": {
       "title": "Punktestand",
@@ -297,7 +298,21 @@
       "startNow": "Verlängerung jetzt anpfeifen",
       "cancel": "Verlängerung abbrechen",
       "failed": "Aktion fehlgeschlagen."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Testspiel",
+      "cardDescription": "Spiel ohne Turnierbezug zum Testen aller Funktionen (Uhr, Punkte, Strafen, Freiwürfe, Verlängerung, Anzeigen).",
+      "start": "Testspiel starten",
+      "teamAName": "Team A (Test)",
+      "teamBName": "Team B (Test)",
+      "started": "Testspiel gestartet.",
+      "failed": "Testspiel konnte nicht gestartet werden."
+    },
+    "picker": {
+      "title": "Match auswählen",
+      "description": "Wähle ein Spiel aus dem Spielplan, trage Teams manuell ein oder starte ein Testspiel."
+    },
+    "changeMatch": "Match wechseln"
   },
   "schedule": {
     "optionStart": "Start {{time}}",

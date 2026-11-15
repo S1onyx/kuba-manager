@@ -181,7 +181,8 @@
       "nameLabel": "Název – {{team}}",
       "dirtyHint": "Změny ještě nebyly převzaty.",
       "submit": "Převzít týmy",
-      "loading": "Načítám týmy..."
+      "loading": "Načítám týmy...",
+      "toggleRename": "Přejmenovat týmy"
     },
     "score": {
       "title": "Skóre",
@@ -301,7 +302,21 @@
       "startNow": "Spustit prodloužení hned",
       "cancel": "Zrušit prodloužení",
       "failed": "Akce se nezdařila."
-    }
+    },
+    "testGame": {
+      "cardTitle": "Testovací zápas",
+      "cardDescription": "Zápas bez vazby na turnaj pro vyzkoušení všech funkcí (čas, body, trestné body, trestné střely, prodloužení, displeje).",
+      "start": "Spustit testovací zápas",
+      "teamAName": "Tým A (test)",
+      "teamBName": "Tým B (test)",
+      "started": "Testovací zápas spuštěn.",
+      "failed": "Testovací zápas se nepodařilo spustit."
+    },
+    "picker": {
+      "title": "Vybrat zápas",
+      "description": "Vyberte zápas z rozvrhu, zadejte týmy manuálně nebo spusťte testovací zápas."
+    },
+    "changeMatch": "Změnit zápas"
   },
   "schedule": {
     "optionStart": "Začátek {{time}}",
