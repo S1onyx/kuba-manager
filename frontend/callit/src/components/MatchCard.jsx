@@ -50,7 +50,7 @@ export function PointsPill({ points, live = false }) {
   if (!points) return null;
   const tone = points.level === 'exact' ? 'pill--gold' : points.level === 'miss' ? '' : 'pill--saved';
   return (
-    <span className={`pill ${tone}`}>
+    <span className={`pill pill--wrap ${tone}`}>
       +{formatPoints(points.total, i18n.language)} · {t(`levels.${points.level}`)}
       {points.joker > 1 ? ` · ${t('tips.jokerShort')}` : ''}
       {points.underdog > 0 ? ` · ${t('tips.underdogShort')}` : ''}

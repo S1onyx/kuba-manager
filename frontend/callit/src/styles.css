@@ -390,6 +390,13 @@ a {
   color: #fde68a;
 }
 
+/* Punkte-Pill kann mit Joker/Underdog/"aktuell" lang werden, Karte/Banner sonst zu breit. */
+.pill--wrap {
+  white-space: normal;
+  min-width: 0;
+  text-align: center;
+}
+
 @keyframes pulse {
   50% {
     opacity: 0.6;
