@@ -1,5 +1,5 @@
 import { getTournament } from './base.js';
-import { shootoutSummary, overtimeSummary, resultSuffix } from '../shared/shootout.js';
+import { shootoutSummary, overtimeSummary, halftimeSummary, resultSuffix } from '../shared/shootout.js';
 import { freeThrowPct, rankFreeThrowShooters, collectTeamFreeThrows } from './freeThrowStats.js';
 import { withLiveGame } from './liveGame.js';
 import { listGamesByTournament } from '../gamesService.js';
@@ -552,6 +552,7 @@ const topFreeThrowShooters = rankFreeThrowShooters(playerOverview);
       scoreB: game.score_b,
       shootout: shootoutSummary(game.snapshot),
       overtime: overtimeSummary(game.snapshot),
+      halftime: halftimeSummary(game.snapshot),
       created_at: game.created_at
     }))
     .sort((a, b) => {
@@ -574,6 +575,7 @@ const topFreeThrowShooters = rankFreeThrowShooters(playerOverview);
       scoreB: game.score_b,
       shootout: shootoutSummary(game.snapshot),
       overtime: overtimeSummary(game.snapshot),
+      halftime: halftimeSummary(game.snapshot),
       created_at: game.created_at
     }));
 

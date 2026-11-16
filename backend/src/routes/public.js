@@ -67,6 +67,7 @@ function sanitizeScoreboardState(state) {
     penaltyLog: state.penaltyLog,
     shootout: state.shootout ?? null,
     overtime: state.overtime ?? null,
+    halftime: state.halftime ?? null,
     isFinished: Boolean(state.isFinished)
   };
 }

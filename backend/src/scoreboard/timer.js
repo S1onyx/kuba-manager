@@ -181,6 +181,7 @@ function ensureTicker() {
         if (inFirstHalf && state.remainingSeconds === state.halftimeSeconds) {
           state.halftimeTriggered = true;
           state.currentHalf = 2;
+          state.halftime = { scoreA: state.scoreA ?? 0, scoreB: state.scoreB ?? 0, at: new Date().toISOString() };
           state.isRunning = false;
           if (state.halftimePauseSeconds > 0) {
             state.isHalftimeBreak = true;

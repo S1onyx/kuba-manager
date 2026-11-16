@@ -25,6 +25,18 @@ export function overtimeSummary(snapshot) {
   };
 }
 
+// Stand beim Erreichen der Halbzeit; null bei Spielen vor Einführung oder ohne Halbzeit.
+export function halftimeSummary(snapshot) {
+  const halftime = snapshot?.halftime;
+  if (!halftime) {
+    return null;
+  }
+  return {
+    scoreA: halftime.scoreA ?? 0,
+    scoreB: halftime.scoreB ?? 0
+  };
+}
+
 // Kennzeichnung am Ergebnis: Stechen schlägt Verlängerung (ein Stechen folgt immer auf eine Verlängerung).
 export function resultSuffix(snapshot) {
   if (shootoutSummary(snapshot)) return ' n.F.';

@@ -134,3 +134,16 @@ test('Spiel beenden bei KO-Gleichstand startet die VerlÃ¤ngerung, nach der VerlÃ
   markGameFinished();
   assert.deepEqual([getState().isFinished, getState().isHalftimeBreak, getState().remainingSeconds], [true, false, 10]);
 });
+
+test('Halbzeit speichert den Zwischenstand, Zusammenfassung liest ihn aus dem Spiel', async () => {
+  const { startTimer } = await import('../src/scoreboard/timer.js');
+  const { halftimeSummary } = await import('../src/services/shared/shootout.js');
+  clearGame();
+  Object.assign(getState(), { scoreA: 3, scoreB: 2, remainingSeconds: 301, halftimeSeconds: 300, durationSeconds: 600 });
+  startTimer({ silent: true });
+  await new Promise((resolve) => setTimeout(resolve, 1300));
+  const state = getState();
+  assert.deepEqual([state.halftime?.scoreA, state.halftime?.scoreB, state.isHalftimeBreak], [3, 2, true]);
+  assert.deepEqual(halftimeSummary(state), { scoreA: 3, scoreB: 2 });
+  assert.equal(halftimeSummary({}), null);
+});

@@ -186,6 +186,7 @@ function createDefaultState(overrides = {}) {
     penaltyLog: [],
     shootout: null,
     overtime: null,
+    halftime: null,
     freeThrows: null,
     isFinished: false,
     savedGameId: null,

@@ -234,6 +234,7 @@ export function applyScheduleMatchSelection({
   state.scoreB = 0;
   state.shootout = null;
   state.overtime = null;
+  state.halftime = null;
   state.isFinished = false;
   state.savedGameId = null;
   state.savedSignature = null;
